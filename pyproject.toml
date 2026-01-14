@@ -1,0 +1,81 @@
+[project]
+name = "obfu"
+version = "0.1.0"
+description = "Obfuscate your secrets and store in your vault of choice."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "argparse-prompt>=0.0.5",
+    "azure-identity>=1.25.1",
+    "azure-keyvault-secrets>=4.10.0",
+    "boto3>=1.41.3",
+    "google-cloud-resource-manager>=1.15.0",
+    "google-cloud-secret-manager>=2.25.0",
+    "hvac>=2.4.0",
+    "pyyaml>=6.0.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.1",
+    "pytest-cov>=7.0.0",
+    "pytest-mock>=3.15.1",
+]
+
+[tool.pytest.ini_options]
+addopts = "--cov-report term-missing"
+pythonpath = [".", "src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+select = [
+    "ALL", # include all the rules, including new ones
+]
+ignore = [
+    #### modules
+    "ANN", # flake8-annotations
+    "COM", # flake8-commas
+    "C90", # mccabe complexity
+    "DJ",  # django
+    "EXE", # flake8-executable
+    "T10", # debugger
+    "TID", # flake8-tidy-imports
+
+    #### specific rules
+    "D100",   # ignore missing docs
+    "D101",
+    "D102",
+    "D103",
+    "D104",
+    "D105",
+    "D106",
+    "D107",
+    "D200",
+    "D205",
+    "D212",
+    "D400",
+    "D401",
+    "D415",
+    "E402",   # false positives for local imports
+    "E501",   # line too long
+    "EM101",  # f-string missing placeholders
+    "G004", 
+    "INP001", # use of input()
+    "RET503", # unnecessary return None at end of function
+    "S101",    # use of assert
+    "TRY003", # external messages in exceptions are too verbose
+    "TD002",
+    "TD003",
+    "FIX002", # too verbose descriptions of todos
+]
+
+[project.optional-dependencies]
+docs = [
+    "sphinx>=6.0",
+    "sphinx-rtd-theme>=1.2",
+    "sphinx-autodoc-typehints>=1.25.0",
+]
+
+[project.scripts]
+obfu = "cli:main"

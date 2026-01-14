@@ -1,0 +1,26 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Debugger: Fire CLI with Arguments",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "src/cli.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--tags={\"owner\": \"$USER\", \"env\": \"dev\"}",
+                //"--vault-token=dev-only-token",
+                //"--kv-name=obfu",
+                //"--prefix=$PWD",
+                "--cloud=aws",
+                "store",
+                "key",
+                "{\"sample_key\": \"sample_value\"}",
+                "--force"
+            ]
+        }
+    ]
+}
