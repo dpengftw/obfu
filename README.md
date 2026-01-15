@@ -2,7 +2,7 @@
 # obfu
 
 Obfuscate your secrets and store them in the vault of your choice (AWS, Azure, GCP, or HashiCorp Vault).
-Done correctly, and utilizting [dotenvx](https://dotenvx.com/docs/env-file#interpolation) variable expansion,
+Done correctly, and utilizing [dotenvx](https://dotenvx.com/docs/env-file#interpolation) variable expansion,
 there should only be one `.env` file throughout all environments.
 
 Quick-start
@@ -86,7 +86,7 @@ Provider-specific notes
 
 - Azure: supply `--kv-name` or set the `KEY_VAULT_NAME` env var.
 - GCP: supply `--project-id` or set `CLOUDSDK_CORE_PROJECT` / `GOOGLE_CLOUD_PROJECT`.
-- Vault: supply `--vault-token` or set `VAULT_TOKEN`. Use `--vault-addr` to change the server address.
+- Vault: supply `--vault-token` or set `VAULT_TOKEN`. Use `--vault-addr` or set `VAULT_ADDR` to change the server address.
 - AWS: you can set KMS key via `--kms-key-id` or the `KMS_KEY_ID` env var; tags are supported with `--tags`.
 
 Common flags
@@ -101,7 +101,7 @@ Downstream use case
 Store given secret into AWS Secrets Manager:
 
 ```bash
- ~/obfu/examples/dotenvx | on master ?12  obfu store obfu/my_secret
+ ~/obfu/examples/dotenvx | on main ?12  obfu store obfu/my_secret
 Enter secret: 
 2026-01-14 10:49:00,544 - INFO - Found credentials in shared credentials file: ~/.aws/credentials
 2026-01-14 10:49:00,698 - INFO - Found endpoint for secretsmanager via: config_global.
@@ -110,7 +110,18 @@ Enter secret:
 Retrieve secret via environment variable injection on Docker:
 
 ```bash
- ~/obfu/examples/dotenvx | on master ?12  ./docker.sh
+ ~/obfu/examples/dotenvx | on main !3  ./docker.sh
 [dotenvx@1.51.4] injecting env (0) from .env
-ASM_SECRET supersecret
+ASM_SECRET shhh
+ASM_API_KEY 123-123-123-123
 ```
+
+## References
+
+* [Pass Secrets Manager secrets through Amazon ECS environment variables](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html)
+* [Pass Systems Manager parameters through Amazon ECS environment variables](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-ssm-paramstore.html)
+* [Using the AWS Secrets Manager Agent](https://docs.aws.amazon.com/secretsmanager/latest/userguide/secrets-manager-agent.html)
+
+## License
+
+This project is licensed under the GNU Lesser General Public License v2.1 - see the [LICENSE](LICENSE) file for details.

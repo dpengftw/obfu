@@ -3,6 +3,7 @@ name = "obfu"
 version = "0.1.0"
 description = "Obfuscate your secrets and store in your vault of choice."
 readme = "README.md"
+license = "LGPL-2.1-only"
 requires-python = ">=3.12"
 dependencies = [
     "argparse-prompt>=0.0.5",
